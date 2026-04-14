@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring — Scop 30 jours · Stratégie créative · Proposition concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF;
+    --bg: #FAFAFA;
+    --bg-lavender: #F4F2FF;
+    --violet: #6B5CE7;
+    --violet-dark: #4A3DBF;
+    --violet-light: #EDE9FF;
+    --violet-mid: #8B7CF6;
+    --text-dark: #1A1A2E;
+    --text-mid: #4A4A6A;
+    --text-muted: #8888AA;
+    --border: #E8E6F4;
+    --border-light: #F0EEF8;
+    --red: #FF4D4D;
+    --green: #00B67A;
+    --orange: #FF8C00;
+    --shadow-sm: 0 2px 8px rgba(107,92,231,0.08);
+    --shadow-md: 0 4px 24px rgba(107,92,231,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text-dark);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, #EDE9FF 0%, #F8F6FF 40%, #FAFAFA 100%);
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(107,92,231,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1px solid var(--border); border-radius: 100px;
+    padding: 6px 16px 6px 10px; font-size: 13px; font-weight: 500;
+    color: var(--text-mid); margin-bottom: 24px; box-shadow: var(--shadow-sm);
+  }
+  .brand-dot { width: 8px; height: 8px; background: var(--violet); border-radius: 50%; animation: pulse 2.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  .hero-title { font-size: clamp(26px,4vw,44px); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-dark); margin-bottom: 16px; }
+  .hero-title em { font-style: italic; color: var(--violet); }
+  .hero-subtitle { font-size: 16px; color: var(--text-mid); max-width: 600px; line-height: 1.65; margin-bottom: 28px; }
+  .hero-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 500; flex-wrap: wrap; }
+  .hero-meta-sep { color: var(--border); }
+
+  /* ─── NAV PARTS ─── */
+  .parts-nav {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .parts-nav .container { display: flex; gap: 8px; flex-wrap: wrap; }
+  .part-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 100px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600;
+    color: var(--text-mid); text-decoration: none; transition: all 0.2s; cursor: pointer;
+  }
+  .part-btn:hover, .part-btn.active { background: var(--violet); color: #fff; border-color: var(--violet); }
+  .part-num { font-size: 11px; font-weight: 800; }
+
+  /* ─── SECTION ─── */
+  .section { padding: 48px 0; border-bottom: 1px solid var(--border-light); }
+  .section.alt { background: var(--white); }
+  .section-num-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--violet-light); border: 1px solid rgba(107,92,231,0.15); border-radius: 100px;
+    padding: 4px 14px; font-size: 12px; font-weight: 700; color: var(--violet); margin-bottom: 14px;
+  }
+  .section-title { font-size: clamp(19px,2.8vw,26px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; color: var(--text-dark); margin-bottom: 24px; }
+  .section-title em { font-style: italic; color: var(--violet); }
+  .section-intro { font-size: 15px; font-style: italic; color: var(--text-muted); border-left: 2px solid var(--violet); padding-left: 16px; margin-bottom: 24px; line-height: 1.65; }
+  .body-text { font-size: 15px; color: var(--text-mid); line-height: 1.75; margin-bottom: 18px; }
+  .body-text strong { color: var(--text-dark); font-weight: 600; }
+
+  /* ─── CALLOUT ─── */
+  .callout { background: var(--violet-light); border: 1px solid rgba(107,92,231,0.15); border-radius: var(--radius-sm); padding: 16px 22px; margin: 18px 0; }
+  .callout p { font-size: 14.5px; font-weight: 500; color: var(--text-dark); line-height: 1.6; }
+  .callout strong { color: var(--violet); }
+
+  /* ─── KEY INSIGHT ─── */
+  .key-insight { background: linear-gradient(135deg, var(--violet) 0%, var(--violet-mid) 100%); border-radius: var(--radius); padding: 24px 28px; margin: 24px 0; position: relative; overflow: hidden; }
+  .key-insight::before { content: '"'; position: absolute; top: -20px; right: 20px; font-size: 140px; color: rgba(255,255,255,0.07); font-weight: 900; line-height: 1; pointer-events: none; }
+  .key-insight p { font-size: clamp(15px,2vw,19px); font-weight: 700; color: var(--white); line-height: 1.45; letter-spacing: -0.02em; position: relative; z-index: 1; }
+
+  /* ─── TABLES ─── */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin: 20px 0; }
+  .data-table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 13px; min-width: 700px; }
+  .data-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .data-table th { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding: 10px 14px; text-align: left; white-space: nowrap; }
+  .data-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); color: var(--text-mid); vertical-align: middle; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #FAFAFE; }
+  .data-table td.concept { font-weight: 600; color: var(--text-dark); font-size: 12.5px; line-height: 1.4; }
+  .data-table td.num { font-weight: 700; color: var(--text-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .data-table td.num.good { color: var(--green); }
+  .data-table td.num.warn { color: var(--orange); }
+  .data-table td.num.bad { color: var(--red); }
+  .rank-badge { width: 22px; height: 22px; background: var(--violet); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .format-tag { font-size: 10px; font-weight: 700; color: var(--violet); background: var(--violet-light); border: 1px solid rgba(107,92,231,0.2); padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 3px; white-space: nowrap; }
+  .flop-badge { width: 22px; height: 22px; background: var(--red); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+
+  /* ─── SCRIPT BOX ─── */
+  .script-box {
+    background: #F8F8FC; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 16px 20px; margin: 12px 0;
+    font-size: 12.5px; color: var(--text-mid); line-height: 1.7;
+    max-height: 200px; overflow-y: auto;
+    font-family: 'Geist', monospace;
+  }
+  .script-box .timecode { color: var(--violet); font-weight: 700; font-size: 11px; }
+  .script-toggle {
+    background: none; border: 1px solid var(--border); border-radius: 100px;
+    padding: 4px 14px; font-size: 12px; font-weight: 600;
+    color: var(--text-muted); cursor: pointer; margin-top: 8px; font-family: inherit;
+    transition: all 0.2s;
+  }
+  .script-toggle:hover { background: var(--violet-light); border-color: var(--violet); color: var(--violet); }
+
+  /* ─── VIDEO GRID ─── */
+  .video-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 20px 0; }
+  .video-grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin: 20px 0; }
+  @media (max-width: 700px) { .video-grid-3,.video-grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) and (min-width: 701px) { .video-grid-3 { grid-template-columns: repeat(2,1fr); } }
+
+  /* ─── VIDEO ZONE ─── */
+  .video-zone { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--white); box-shadow: var(--shadow-sm); }
+  .video-label-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 13px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .video-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  .video-badge { font-size: 10px; font-weight: 700; color: var(--violet); background: var(--violet-light); border: 1px solid rgba(107,92,231,0.2); padding: 2px 8px; border-radius: 100px; }
+  .video-badge.green { color: var(--green); background: #F0FDF4; border-color: rgba(0,182,122,0.2); }
+  .video-badge.orange { color: var(--orange); background: #FFF8F0; border-color: rgba(255,140,0,0.2); }
+  .video-badge.red { color: var(--red); background: #FFF0F0; border-color: rgba(255,77,77,0.2); }
+  .video-wrapper { background: var(--bg-lavender); padding: 14px 0; display: flex; flex-direction: column; align-items: center; }
+  .video-upload-label { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 150px; aspect-ratio: 9/16; cursor: pointer; border: 2px dashed var(--border); border-radius: 10px; transition: all 0.2s; background: var(--white); }
+  .video-upload-label:hover { border-color: var(--violet); background: var(--violet-light); }
+  .video-ratio-box { width: 100%; max-width: 150px; background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.2); aspect-ratio: 9/16; }
+  .video-wrapper video { width: 100%; height: auto; display: block; }
+  .upload-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; text-align: center; }
+  .upload-icon { width: 36px; height: 36px; background: var(--violet-light); border: 1.5px solid rgba(107,92,231,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .upload-icon svg { width: 16px; height: 16px; fill: none; stroke: var(--violet); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .upload-text { font-size: 10px; font-weight: 600; color: var(--violet); }
+  .upload-sub { font-size: 9px; color: var(--text-muted); line-height: 1.4; }
+  .file-input { display: none; }
+  .upload-loading { display: none; flex-direction: column; align-items: center; gap: 8px; padding: 16px; }
+  .upload-loading.active { display: flex; }
+  .loading-bar-wrap { width: 100px; height: 2px; background: var(--border); border-radius: 100px; overflow: hidden; }
+  .loading-bar { height: 100%; background: var(--violet); border-radius: 100px; width: 0%; transition: width 0.3s ease; }
+  .loading-text { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+  .video-comment { padding: 9px 13px; font-size: 12px; color: var(--text-muted); font-style: italic; border-top: 1px solid var(--border-light); line-height: 1.55; background: var(--white); }
+  .video-comment strong { color: var(--text-dark); font-style: normal; font-weight: 600; }
+
+  /* ─── SINGLE VIDEO (large) ─── */
+  .video-single { max-width: 320px; margin: 20px auto; }
+  .video-single .video-upload-label { max-width: 270px; }
+  .video-single .video-ratio-box { max-width: 270px; }
+
+  /* ─── BULLET LIST ─── */
+  .bullet-list { list-style: none; margin: 12px 0 16px; }
+  .bullet-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--text-mid); padding: 6px 0; line-height: 1.6; border-bottom: 1px solid var(--border-light); }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li::before { content: '→'; color: var(--violet); font-weight: 700; font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+  .bullet-list li strong { color: var(--text-dark); font-weight: 600; }
+
+  /* ─── CONCEPT CARD (avec checkbox) ─── */
+  .concepts-grid { display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+
+  .concept-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .concept-card.checked {
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(107,92,231,0.12);
+  }
+
+  .concept-card-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 20px; cursor: pointer;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .concept-card-header:hover { background: #FAFAFE; }
+
+  .concept-checkbox {
+    width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px;
+    border: 2px solid var(--border); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; background: var(--white);
+  }
+  .concept-card.checked .concept-checkbox {
+    background: var(--violet); border-color: var(--violet);
+  }
+  .concept-checkbox svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; display: none; }
+  .concept-card.checked .concept-checkbox svg { display: block; }
+
+  .concept-title { font-size: 14.5px; font-weight: 700; color: var(--text-dark); line-height: 1.5; flex: 1; }
+  .concept-title em { font-style: italic; color: var(--violet); }
+
+  .concept-validated {
+    font-size: 11px; font-weight: 700; color: var(--green);
+    background: #F0FDF4; border: 1px solid rgba(0,182,122,0.2);
+    padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+    display: none;
+  }
+  .concept-card.checked .concept-validated { display: inline-flex; align-items: center; gap: 4px; }
+
+  .concept-body { padding: 14px 20px; }
+
+  /* ─── TAGS ARMES ─── */
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .tag {
+    font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 100px;
+    border: 1px solid var(--border); color: var(--text-mid); background: var(--bg);
+  }
+  .tag.violet { color: var(--violet); background: var(--violet-light); border-color: rgba(107,92,231,0.2); }
+  .tag.green { color: var(--green); background: #F0FDF4; border-color: rgba(0,182,122,0.2); }
+
+  /* ─── PART DIVIDER ─── */
+  .part-divider {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-mid) 100%);
+    padding: 40px 0; text-align: center;
+    border-top: none; border-bottom: none;
+  }
+  .part-divider-num { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+  .part-divider-title { font-size: clamp(20px,3vw,30px); font-weight: 900; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+  .part-divider-sub { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 8px; }
+
+  /* ─── INSIGHTS GRID ─── */
+  .insights-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin: 20px 0; }
+  @media (max-width: 640px) { .insights-grid { grid-template-columns: 1fr; } }
+
+  .insight-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 18px; box-shadow: var(--shadow-sm); }
+  .insight-icon { font-size: 20px; margin-bottom: 10px; }
+  .insight-title { font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .insight-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── AXES ─── */
+  .axe-block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 14px 0; box-shadow: var(--shadow-sm); }
+  .axe-title { font-size: 14px; font-weight: 800; color: var(--violet); margin-bottom: 12px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+  .axe-num { width: 24px; height: 24px; background: var(--violet); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+
+  /* ─── FOOTER ─── */
+  .doc-footer { border-top: 1px solid var(--border); padding: 28px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--white); }
+  .footer-brand { font-size: 18px; font-weight: 900; color: var(--violet); letter-spacing: -0.03em; }
+  .footer-url { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  /* ─── ACTION BAR ─── */
+  #action-bar { background: var(--white); border-top: 2px solid var(--violet); padding: 16px 0; position: sticky; bottom: 0; z-index: 100; box-shadow: 0 -4px 24px rgba(107,92,231,0.1); }
+  .action-bar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .action-left { font-size: 13px; color: var(--text-muted); }
+  .action-left strong { color: var(--text-dark); font-weight: 700; }
+  #concepts-count { color: var(--violet); font-weight: 800; }
+  #btn-figer { display: inline-flex; align-items: center; gap: 8px; background: var(--violet); color: #fff; border: none; border-radius: 100px; padding: 10px 20px; font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background 0.2s; }
+  #btn-figer:hover { background: var(--violet-dark); }
+  #lock-status { display:none; padding: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--green); }
+
+  /* ─── FADE IN ─── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="brand-pill"><span class="brand-dot"></span>short. · Stratégie créative — Spring</div>
+    <h1 class="hero-title">
+      <em>Spring</em> — Scop 30 jours,<br>Stratégie & Proposition concepts
+    </h1>
+    <p class="hero-subtitle">Analyse des meilleures créas actives, insights stratégiques et propositions de concepts pour le prochain batch. Sélectionner les concepts à valider.</p>
+    <div class="hero-meta">
+      <span>Période : au 10/04/2026</span>
+      <span class="hero-meta-sep">·</span>
+      <span>Top 9 + Flop 5</span>
+      <span class="hero-meta-sep">·</span>
+      <span>+30 concepts proposés</span>
+      <span class="hero-meta-sep">·</span>
+      <span>agenceshort.fr</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV -->
+<div class="parts-nav">
+  <div class="container">
+    <a href="#part1" class="part-btn active"><span class="part-num">PARTIE 1</span> Scop 30 jours</a>
+    <a href="#part2" class="part-btn"><span class="part-num">PARTIE 2</span> Stratégie créative</a>
+    <a href="#part3" class="part-btn"><span class="part-num">PARTIE 3</span> Proposition concepts</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PARTIE 1 — SCOP 30 JOURS
+════════════════════════════════════════ -->
+<div id="part1" class="part-divider">
+  <div class="part-divider-num">Partie 1</div>
+  <div class="part-divider-title">Scop 30 jours</div>
+  <div class="part-divider-sub">Top 9 meilleures performances · Flop 5 · Scripts complets</div>
+</div>
+
+<!-- Top 9 vidéos avec scripts -->
+<div class="section alt">
+  <div class="container fade-in">
+    <div class="section-num-badge">Top 9 — Créas actives</div>
+    <h2 class="section-title">Les <em>9 meilleures créas</em> en cours<br>avec scripts</h2>
+    <p class="section-intro">Ces créas ne sont pas Short — elles servent de base de référence pour la stratégie. Analyse des patterns et des angles qui convertissent.</p>
+
+    <!-- TOP 1 -->
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <span class="rank-badge" style="width:28px;height:28px;font-size:13px;">1</span>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--text-dark);">Format duo dans une laverie</div>
+          <span class="format-tag">Duo / Micro-trottoir</span>
+        </div>
+      </div>
+      <div class="video-single">
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 1</span><span class="video-badge green">Ref actuelle</span></div>
+          <div class="video-wrapper" id="wrapper-vid1">
+            <label class="video-upload-label" for="vid1" id="label-vid1">
+              <div class="upload-placeholder" id="placeholder-vid1"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div>
+              <div class="upload-loading" id="loading-vid1"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid1"></div></div><span class="loading-text" id="loadtext-vid1">...</span></div>
+            </label>
+            <input type="file" class="file-input" id="vid1" accept="video/*" onchange="loadVideo(this,'vid1')">
+          </div>
+          <div class="video-comment"><strong>Duo laverie</strong> — micro-trottoir + test produit en situation réelle.</div>
+        </div>
+      </div>
+      <div class="script-box" id="script1" style="display:none;">
+        <div><span class="timecode">00:00-00:03</span> Bonjour excusez-moi, est ce que je peux vous faire sentir deux lessives et vous me dites laquelle vous préférez ?</div>
+        <div><span class="timecode">00:04-00:12</span> Je vous laisse sentir la première. — Celle là elle sent vraiment bon ! Trop bien. Et vous utilisez quoi comme lessive ? La lessive classique.</div>
+        <div><span class="timecode">00:12-00:22</span> Vous savez c'est quoi le premier ingrédient dans votre lessive ? 75% d'eau ! On paie pour de l'eau en plus dans du plastique transporté sur des milliers de kilomètres.</div>
+        <div><span class="timecode">00:24-00:31</span> C'est une lessive sans matière controversée, qui arrive directement dans votre boîte aux lettres avec un packaging éco-conçu en carton et ce sont de petites dosettes.</div>
+        <div><span class="timecode">00:32-00:38</span> Ah mais oui je retrouve l'odeur ! Mais ça doit coûter une fortune ce truc non ? Nan ! Ça revient au même prix que vos lessives classiques.</div>
+        <div><span class="timecode">00:39-00:47</span> Oui, déjà plus de soixante mille familles en France l'utilisent au quotidien. Vous retrouvez ça sur wispring.com ou vous cliquez autour de la vidéo. Ok bon bah cliquez, ça sent super bon !</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script1',this)">▸ Voir le script complet</button>
+    </div>
+
+    <!-- TOP 2 -->
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <span class="rank-badge" style="width:28px;height:28px;font-size:13px;background:#8B7CF6;">2</span>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--text-dark);">Facecam fondatrice avec blouse blanche</div>
+          <span class="format-tag">Facecam founder</span>
+        </div>
+      </div>
+      <div class="video-single">
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 2</span><span class="video-badge green">Ref actuelle</span></div>
+          <div class="video-wrapper" id="wrapper-vid2">
+            <label class="video-upload-label" for="vid2" id="label-vid2">
+              <div class="upload-placeholder" id="placeholder-vid2"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div>
+              <div class="upload-loading" id="loading-vid2"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid2"></div></div><span class="loading-text" id="loadtext-vid2">...</span></div>
+            </label>
+            <input type="file" class="file-input" id="vid2" accept="video/*" onchange="loadVideo(this,'vid2')">
+          </div>
+          <div class="video-comment"><strong>Fondatrice blouse blanche</strong> — crédibilité expert, angle santé fort.</div>
+        </div>
+      </div>
+      <div class="script-box" id="script2" style="display:none;">
+        <div><span class="timecode">00:00-00:05</span> Si votre lessive contient ce pictogramme, vous êtes censé porter des lunettes et des gants. Et pourtant vous mettez ça sur votre peau et celle de vos enfants ?</div>
+        <div><span class="timecode">00:05-00:16</span> Pendant 20 ans j'ai travaillé dans l'univers de la lessive. En France, les lessives ne sont pas soumises aux mêmes règles que les cosmétiques. Les perturbateurs endocriniens sont interdits dans notre crème mais ils peuvent être dans votre lessive.</div>
+        <div><span class="timecode">00:16-00:29</span> Pourtant nos vêtements sont sur notre peau 16h par jour. Nos draps 8h par nuit. C'est pour ça que j'ai créé Spring, une lessive sans matières controversées, sans perturbateurs endocriniens et sans cancérogènes.</div>
+        <div><span class="timecode">00:29-00:58</span> Vous savez exactement ce que vous mettez sur vos vêtements, sur votre peau et celle de votre enfant. Déjà 60 000 familles ont décidé de changer. Vous pouvez tester la lessive Spring, le détachant, le liquide vaisselle, le spray multisurface et salle de bain dans un pack à moins 10 euros.</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script2',this)">▸ Voir le script complet</button>
+    </div>
+
+    <!-- TOP 3 -->
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <span class="rank-badge" style="width:28px;height:28px;font-size:13px;background:#A99AF0;">3</span>
+        <div>
+          <div style="font-size:15px;font-weight:800;color:var(--text-dark);">Format podcast en duo</div>
+          <span class="format-tag">Fake Podcast</span>
+        </div>
+      </div>
+      <div class="video-single">
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 3</span><span class="video-badge green">Ref actuelle</span></div>
+          <div class="video-wrapper" id="wrapper-vid3">
+            <label class="video-upload-label" for="vid3" id="label-vid3">
+              <div class="upload-placeholder" id="placeholder-vid3"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div>
+              <div class="upload-loading" id="loading-vid3"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid3"></div></div><span class="loading-text" id="loadtext-vid3">...</span></div>
+            </label>
+            <input type="file" class="file-input" id="vid3" accept="video/*" onchange="loadVideo(this,'vid3')">
+          </div>
+          <div class="video-comment"><strong>Fake podcast duo</strong> — format conversationnel naturel, parfum comme accroche.</div>
+        </div>
+      </div>
+      <div class="script-box" id="script3" style="display:none;">
+        <div><span class="timecode">00:00-00:05</span> Attends, mais si ta lessive est clean et écolo c'est impossible qu'elle sente bon. — Là j'ai lavé deux serviettes avec deux lessives différentes. Dis-moi celle que tu préfères.</div>
+        <div><span class="timecode">00:06-00:14</span> Ah bah elle ! Sans hésitation. J'avais l'impression d'avoir ouvert ma fenêtre et de voir le linge qui flotte dans le vent. C'est Spring ! Comment vous faites pour que ça sente aussi bon ?</div>
+        <div><span class="timecode">00:20-00:44</span> Les lessives écolos qui existent aujourd'hui ont souvent des parfums pas dingues. Le challenge c'est de réussir à développer une lessive avec des experts, des grandes maisons de parfum. Et on ne répercute pas le prix sur le client — nos produits ne sont pas plus chers que les classiques.</div>
+        <div><span class="timecode">01:26-01:45</span> En ce moment tu peux découvrir tous les produits pour 9€90 — lessive, détachant, liquide vaisselle rechargeable, spray multisurface et spray salle de bain, livraison gratuite. Sur wisspring.com.</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script3',this)">▸ Voir le script complet</button>
+    </div>
+
+    <!-- TOP 4, 5, 6 en grille -->
+    <div class="video-grid-3" style="margin-top:24px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#C4BCFA;">4</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Voix-off préparation commande</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 4</span><span class="video-badge">Voix-off</span></div>
+          <div class="video-wrapper" id="wrapper-vid4">
+            <label class="video-upload-label" for="vid4" id="label-vid4"><div class="upload-placeholder" id="placeholder-vid4"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid4"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid4"></div></div><span class="loading-text" id="loadtext-vid4">...</span></div></label>
+            <input type="file" class="file-input" id="vid4" accept="video/*" onchange="loadVideo(this,'vid4')">
+          </div>
+          <div class="video-comment"><strong>Voix-off</strong> — préparation commande, listing produits pack.</div>
+          <div class="script-box" id="script4" style="display:none;margin:8px 0;">
+        <div><span class="timecode">00:00-00:04</span> Notre cliente a tellement économisé grâce à notre offre sur nos indispensables.</div>
+        <div><span class="timecode">00:04-00:15</span> Dans son colis, elle a eu une bouteille de liquide vaisselle et sa recharge, 12 capsules de lessive, du détachant, une bouteille d'esprit nettoyant et sa recharge, une bouteille pour la salle de bain et sa recharge. Ça dégage !</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script4',this)">▸ Voir le script</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#DDD9FC;">5</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Facecam buanderie</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 5</span><span class="video-badge">Facecam</span></div>
+          <div class="video-wrapper" id="wrapper-vid5">
+            <label class="video-upload-label" for="vid5" id="label-vid5"><div class="upload-placeholder" id="placeholder-vid5"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid5"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid5"></div></div><span class="loading-text" id="loadtext-vid5">...</span></div></label>
+            <input type="file" class="file-input" id="vid5" accept="video/*" onchange="loadVideo(this,'vid5')">
+          </div>
+          <div class="video-comment"><strong>Facecam buanderie</strong> — angle 75% d'eau, démonstration produit.</div>
+          <div class="script-box" id="script5" style="display:none;margin:8px 0;">
+        <div><span class="timecode">00:00-00:06</span> Dans votre lessive, il y a 75% d'eau et seulement ça de lessif actifs. Alors que de l'eau on en a tous !</div>
+        <div><span class="timecode">00:06-00:25</span> Quand vous achetez ça, vous pensez acheter de la lessive ? Alors qu'en fait il y a tout ça dedans et seulement ça des lessives actives. L'eau on l'a déjà chez nous dans notre robinet, pourtant on la fait transporter sur des milliers de kilomètres dans des gros camions qui polluent.</div>
+        <div><span class="timecode">00:29-01:08</span> C'est pour ça que chez Spring ils ont créé des produits sans les éléments cancérigènes, allergènes et perturbateurs endocriniens. La lessive Spring ainsi que 4 autres produits phares sont dans un coffret à moins 10 euros.</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script5',this)">▸ Voir le script</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#6B5CE7;">6</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Duo avec la fondatrice</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 6</span><span class="video-badge">Duo founder</span></div>
+          <div class="video-wrapper" id="wrapper-vid6">
+            <label class="video-upload-label" for="vid6" id="label-vid6"><div class="upload-placeholder" id="placeholder-vid6"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid6"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid6"></div></div><span class="loading-text" id="loadtext-vid6">...</span></div></label>
+            <input type="file" class="file-input" id="vid6" accept="video/*" onchange="loadVideo(this,'vid6')">
+          </div>
+          <div class="video-comment"><strong>Duo fondatrice</strong> — découverte Spring dans un contexte de vie naturel.</div>
+          <div class="script-box" id="script6" style="display:none;margin:8px 0;">
+        <div><span class="timecode">00:00-00:07</span> Bonjour ! Excusez-moi, est ce que je peux faire ma lessive chez vous ? Pardon... bah c'est chelou mais j'habite juste à côté si tu veux.</div>
+        <div><span class="timecode">00:08-00:35</span> Tant que ça fait plaisir, en plus les lessives c'est mon métier ! J'ai créé une marque de lessives qui s'appelle Spring. Des petites capsules comme ça parce que dans un bidon il y a 75% d'eau et beaucoup de plastique.</div>
+        <div><span class="timecode">00:35-01:19</span> Le plus important : pas de matières controversées. Pas de cancérogènes, allergènes ni perturbateurs endocriniens — beaucoup plus clean que la lessive classique. Efficace, clean, elle arrive chez toi directement. 4 parfums. 4€90 le pack découverte sur wespring.com, livraison offerte.</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script6',this)">▸ Voir le script</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-grid-3" style="margin-top:16px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#8B7CF6;">7</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Voix-off buanderie</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 7</span><span class="video-badge">Voix-off UGC</span></div>
+          <div class="video-wrapper" id="wrapper-vid7">
+            <label class="video-upload-label" for="vid7" id="label-vid7"><div class="upload-placeholder" id="placeholder-vid7"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid7"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid7"></div></div><span class="loading-text" id="loadtext-vid7">...</span></div></label>
+            <input type="file" class="file-input" id="vid7" accept="video/*" onchange="loadVideo(this,'vid7')">
+          </div>
+          <div class="video-comment"><strong>Voix-off buanderie</strong> — "mini dose maxi clean", abonnement.</div>
+          <div class="script-box" id="script7" style="display:none;margin:8px 0;">
+        <div><span class="timecode">00:00-00:11</span> Est-ce que t'es comme moi ? Tu lances ta machine et tu réalises que tu n'as plus de lessive. Bon, depuis que j'ai découvert Spring c'est fini la galère ! Regardez moi ce packaging — zéro plastique inutile, éco-conçu, hyper pratique.</div>
+        <div><span class="timecode">00:11-00:35</span> Les capsules sont pré-dosées, pas de gaspillage. Surtout c'est clean — pas de matières controversées, pas de perturbateurs endocriniens. Juste une lessive efficace qui sent hyper bon. 4 parfums + une version sans parfum pour bébé.</div>
+        <div><span class="timecode">00:33-00:41</span> Pour ceux qui zappent d'acheter leur lessive, y a un abonnement qui s'adapte à ton rythme. Bref Spring c'est mini dose maxi clean et méga smile. Offre à 4€90.</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script7',this)">▸ Voir le script</button>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#A99AF0;">8</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Préparation commande + texte</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 8</span><span class="video-badge">Motion/texte</span></div>
+          <div class="video-wrapper" id="wrapper-vid8">
+            <label class="video-upload-label" for="vid8" id="label-vid8"><div class="upload-placeholder" id="placeholder-vid8"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid8"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid8"></div></div><span class="loading-text" id="loadtext-vid8">...</span></div></label>
+            <input type="file" class="file-input" id="vid8" accept="video/*" onchange="loadVideo(this,'vid8')">
+          </div>
+          <div class="video-comment"><strong>Préparation commande</strong> sans voix, texte seul — motion promo.</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span class="rank-badge" style="background:#C4BCFA;">9</span>
+          <div style="font-size:13px;font-weight:700;color:var(--text-dark);">Micro-trottoir inconnus</div>
+        </div>
+        <div class="video-zone">
+          <div class="video-label-bar"><span class="video-label">Top 9</span><span class="video-badge">Micro-trottoir</span></div>
+          <div class="video-wrapper" id="wrapper-vid9">
+            <label class="video-upload-label" for="vid9" id="label-vid9"><div class="upload-placeholder" id="placeholder-vid9"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-vid9"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-vid9"></div></div><span class="loading-text" id="loadtext-vid9">...</span></div></label>
+            <input type="file" class="file-input" id="vid9" accept="video/*" onchange="loadVideo(this,'vid9')">
+          </div>
+          <div class="video-comment"><strong>Micro-trottoir rue</strong> — vrais inconnus, angle matières controversées.</div>
+          <div class="script-box" id="script9" style="display:none;margin:8px 0;">
+        <div><span class="timecode">00:00-00:12</span> Ça sent vraiment un truc propre. Un peu floral ? Pour moi il y en a une qui a été lavée avec Spring — c'est une lessive qui n'a pas de matière controversée. Je vais regarder derrière votre bidon les éléments qu'il y a à l'intérieur.</div>
+        <div><span class="timecode">00:16-00:27</span> En fait dans beaucoup de lessives classiques on peut retrouver des allergènes, des perturbateurs endocriniens et des substances cancérigènes. Spring bannit toutes ces substances et va directement chez vous, vous décidez la dose.</div>
+        <div><span class="timecode">00:27-00:47</span> Marque écolo avec un carton recyclé, même prix qu'une lessive classique — 4€90. Ça va, c'est pas cher pour 12 lavages ! Sur wisspring.com. Ça sent bon, c'est bon pour votre peau. Ouais ouais !</div>
+      </div>
+      <button class="script-toggle" onclick="toggleScript('script9',this)">▸ Voir le script</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tableau Top 9 -->
+<div class="section">
+  <div class="container fade-in">
+    <div class="section-num-badge">Données — Top 9</div>
+    <h2 class="section-title"><em>Top 10</em> performances pondérées<br>Spend × CPR</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Créa</th><th>Spend €</th><th>CPA €</th><th>CPM €</th><th>Hook%</th><th>Hold%</th><th>CTR</th><th>CPC €</th></tr></thead>
+        <tbody>
+          <tr><td><span class="rank-badge">1</span></td><td class="concept">D031 - POV Laverie V2<br><span class="format-tag">Duo / Micro-trottoir</span></td><td class="num good">26 660</td><td class="num">33,54</td><td class="num">9,86</td><td class="num good">43,71%</td><td class="num good">37,65%</td><td class="num">1,28%</td><td class="num good">0,77</td></tr>
+          <tr><td><span class="rank-badge" style="background:#8B7CF6;">2</span></td><td class="concept">D018 - FGC Géant Lessive Faille Hook 3<br><span class="format-tag">Facecam founder</span></td><td class="num good">28 338</td><td class="num">36,24</td><td class="num">8,64</td><td class="num">26,65%</td><td class="num">21,22%</td><td class="num">0,66%</td><td class="num warn">1,31</td></tr>
+          <tr><td><span class="rank-badge" style="background:#A99AF0;">3</span></td><td class="concept">D035 - Fake Podcast Laure Hook 1<br><span class="format-tag">Fake Podcast</span></td><td class="num">20 108</td><td class="num warn">39,90</td><td class="num">9,28</td><td class="num">30,07%</td><td class="num">31,13%</td><td class="num">0,76%</td><td class="num warn">1,22</td></tr>
+          <tr><td><span class="rank-badge" style="background:#C4BCFA;">4</span></td><td class="concept">B135 - Motion Promo Indispensable V2<br><span class="format-tag">Motion / Voix-off</span></td><td class="num">11 732</td><td class="num good">25,61</td><td class="num warn">14,11</td><td class="num">24,10%</td><td class="num">16,16%</td><td class="num">0,86%</td><td class="num warn">1,65</td></tr>
+          <tr><td><span class="rank-badge" style="background:#DDD9FC;">5</span></td><td class="concept">D009 - UGC 75% d'eau H2/H3<br><span class="format-tag">Facecam UGC</span></td><td class="num">11 362</td><td class="num warn">45,27</td><td class="num">11,47</td><td class="num">24,38%</td><td class="num good">37,21%</td><td class="num">1,05%</td><td class="num">1,09</td></tr>
+          <tr><td><span class="rank-badge" style="background:#DDD9FC;">6</span></td><td class="concept">D016 - FGC Machine Domicile Version Courte<br><span class="format-tag">Facecam</span></td><td class="num">9 621</td><td class="num">38,03</td><td class="num">12,30</td><td class="num good">45,01%</td><td class="num">29,33%</td><td class="num good">1,31%</td><td class="num">0,94</td></tr>
+          <tr><td><span class="rank-badge" style="background:#EEE;">7</span></td><td class="concept">WL @camille_bessefamily<br><span class="format-tag">Whitelist UGC</span></td><td class="num">9 818</td><td class="num">36,36</td><td class="num">10,57</td><td class="num good">40,14%</td><td class="num">22,92%</td><td class="num">1,15%</td><td class="num">0,92</td></tr>
+          <tr><td><span class="rank-badge" style="background:#EEE;">8</span></td><td class="concept">B135 - Motion Promo Indispensable V4<br><span class="format-tag">Motion</span></td><td class="num">6 428</td><td class="num good">32,30</td><td class="num">13,01</td><td class="num">25,80%</td><td class="num">13,37%</td><td class="num">0,85%</td><td class="num warn">1,54</td></tr>
+          <tr><td><span class="rank-badge" style="background:#EEE;">9</span></td><td class="concept">D028 - MT Spring Controversées Hook 2<br><span class="format-tag">Micro-trottoir</span></td><td class="num">4 616</td><td class="num warn">39,46</td><td class="num good">6,19</td><td class="num">33,02%</td><td class="num bad">11,54%</td><td class="num bad">0,45%</td><td class="num warn">1,37</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Flop 5 -->
+<div class="section alt">
+  <div class="container fade-in">
+    <div class="section-num-badge">Flop 5</div>
+    <h2 class="section-title">Les <em>5 moins bonnes</em> performances<br>(CPR élevé, spend significatif)</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Créa</th><th>Spend €</th><th>CPR €</th><th>CPM €</th><th>Hook%</th><th>Hold%</th><th>CTR</th><th>CPC €</th></tr></thead>
+        <tbody>
+          <tr><td><span class="flop-badge">1</span></td><td class="concept">D026 - Handwritting V1</td><td class="num">980</td><td class="num bad">195,94</td><td class="num">9,97</td><td class="num good">39,79%</td><td class="num bad">8,20%</td><td class="num bad">0,42%</td><td class="num bad">2,37</td></tr>
+          <tr><td><span class="flop-badge">2</span></td><td class="concept">D026 - Handwritting V2</td><td class="num">239</td><td class="num bad">238,56</td><td class="num">11,72</td><td class="num good">47,42%</td><td class="num bad">8,13%</td><td class="num">0,81%</td><td class="num warn">1,45</td></tr>
+          <tr><td><span class="flop-badge">3</span></td><td class="concept">D018 - FGC Géant Lessive Faille Hook 1</td><td class="num">699</td><td class="num bad">87,37</td><td class="num">10,24</td><td class="num bad">15,38%</td><td class="num">17,07%</td><td class="num">0,59%</td><td class="num warn">1,74</td></tr>
+          <tr><td><span class="flop-badge">4</span></td><td class="concept">D011 - UGC J'aurais jamais dû tester ça H2</td><td class="num">1 757</td><td class="num bad">53,23</td><td class="num">12,66</td><td class="num">24,85%</td><td class="num">14,38%</td><td class="num">0,67%</td><td class="num warn">1,90</td></tr>
+          <tr><td><span class="flop-badge">5</span></td><td class="concept">B73 Mathis Lessive V1</td><td class="num">1 145</td><td class="num bad">45,80</td><td class="num bad">18,29</td><td class="num good">45,92%</td><td class="num good">44,27%</td><td class="num good">1,45%</td><td class="num warn">1,26</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:16px;">
+      <p>💡 <strong>Pattern Flop :</strong> Les formats Handwritting ont d'excellents Hook Rates mais un Hold Rate catastrophique (8%). Le hook accroche mais l'argumentaire ne suit pas. Le B73 a tous les indicateurs d'attention au vert mais un CPM trop élevé qui plombe le CPA.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PARTIE 2 — STRATÉGIE CRÉATIVE
+════════════════════════════════════════ -->
+<div id="part2" class="part-divider">
+  <div class="part-divider-num">Partie 2</div>
+  <div class="part-divider-title">Stratégie créative</div>
+  <div class="part-divider-sub">Insights · Armes disponibles · Angles · Orientations formats</div>
+</div>
+
+<div class="section alt">
+  <div class="container fade-in">
+    <div class="section-num-badge">Insights principaux</div>
+    <h2 class="section-title">Les <em>angles qui convertissent</em><br>chez Spring</h2>
+
+    <div class="key-insight">
+      <p><strong>L'insight N°1 :</strong> tout le monde achète de l'eau. Une lessive liquide classique, c'est 80 à 90% d'eau. Les gens paient pour transporter de l'eau depuis une usine jusqu'à leur placard.</p>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-card">
+        <div class="insight-icon">💧</div>
+        <div class="insight-title">Angle eau — le plus puissant</div>
+        <div class="insight-desc">75% d'eau dans un bidon → transport → plastique → gaspillage. L'argument économique déguisé en révélation : "tu paies 3€ d'eau à chaque bidon."</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">🩺</div>
+        <div class="insight-title">Angle santé / culpabilité douce</div>
+        <div class="insight-desc">Fonctionne très fort sur les mamans. Pas de moralisation — une information choc amenée de façon neutre pour créer une dissonance cognitive.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">💰</div>
+        <div class="insight-title">Même prix que le classique</div>
+        <div class="insight-desc">La friction prix est la première objection. La lever en première ligne est un avantage concurrentiel fort à toujours intégrer.</div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon">👃</div>
+        <div class="insight-title">Le parfum comme preuve</div>
+        <div class="insight-desc">Première raison d'achat d'une lessive. Le test olfactif en direct (laverie, serviettes) est un format extrêmement convaincant.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container fade-in">
+    <div class="section-num-badge">Nos armes</div>
+    <h2 class="section-title"><em>Armes disponibles</em><br>pour le prochain batch</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;">
+      <div class="axe-block">
+        <div class="axe-title"><span class="axe-num">👶</span>Les enfants</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">Présents en contexte, sans manipulation de produit. Levier émotionnel fort pour les mamans.</div>
+      </div>
+      <div class="axe-block">
+        <div class="axe-title"><span class="axe-num">⚕️</span>Professionnels de santé</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">Médecins, pharmaciens, pédiatres. Crédibilité maximale sur l'angle santé.</div>
+      </div>
+      <div class="axe-block">
+        <div class="axe-title"><span class="axe-num">👥</span>Les fondateurs</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">Ben, Laure, Philippe. Transparence, coulisses, ton direct, pas corporate.</div>
+      </div>
+      <div class="axe-block">
+        <div class="axe-title"><span class="axe-num">🏭</span>Formats entrepôt</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">Coulisses de production, authenticité, transparence de la marque.</div>
+      </div>
+      <div class="axe-block" style="grid-column:1/-1;">
+        <div class="axe-title"><span class="axe-num">👩</span>Actrices profil maman</div>
+        <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">Anne-Sophie + Séverine + 1 acteur homme à confirmer. Représentation miroir de la cible principale.</div>
+      </div>
+    </div>
+
+    <div class="section-num-badge" style="margin-top:32px;">Lieux à activer</div>
+    <div class="tags-row" style="margin-top:12px;">
+      <span class="tag violet">Pharmacie</span>
+      <span class="tag violet">Supermarché / rayon lessive</span>
+      <span class="tag violet">Maison — buanderie</span>
+      <span class="tag violet">Maison — placard</span>
+      <span class="tag violet">Cuisine</span>
+      <span class="tag violet">Centre-ville / extérieur</span>
+      <span class="tag violet">Entrepôt Spring</span>
+    </div>
+  </div>
+</div>
+
+<div class="section alt">
+  <div class="container fade-in">
+    <div class="section-num-badge">Orientations créatives</div>
+    <h2 class="section-title"><em>Angles</em> qui font passer à l'action<br>& formats à privilégier</h2>
+
+    <div class="axe-block">
+      <div class="axe-title" style="margin-bottom:14px;">Angles ✓</div>
+      <ul class="bullet-list">
+        <li><strong>La honte douce, sans moralisation</strong> — une information choc amenée de façon neutre pour créer une dissonance cognitive sans culpabiliser</li>
+        <li><strong>La friction invisible nommée</strong> — le poids du bidon, le dosage approximatif, l'espace perdu. Des irritants du quotidien que personne ne formule jamais</li>
+        <li><strong>L'argument économique déguisé en révélation</strong> — pas "c'est moins cher", mais "tu paies 3€ d'eau à chaque bidon"</li>
+        <li><strong>La légitimité médicale sans discours médical</strong> — un professionnel de santé qui donne son avis en 15 secondes, sans cours magistral</li>
+      </ul>
+    </div>
+
+    <div class="axe-block" style="margin-top:16px;">
+      <div class="axe-title" style="margin-bottom:14px;">Formats à privilégier ✓</div>
+      <ul class="bullet-list">
+        <li><strong>Caméra cachée</strong> — en pharmacie, supermarché, dans la rue. Jamais utilisé dans le secteur lessive, fort potentiel</li>
+        <li><strong>Micro-trottoir + facecam</strong> — mixer TOFU et conversion dans un même format</li>
+        <li><strong>Scènes de vie contextualisées</strong> — couple, mère/fille, parent/enfant</li>
+        <li><strong>Format dispute de couple</strong> — tâches ménagères, charge mentale, génère du débat sans être cheap</li>
+        <li><strong>Format fondateur transparent</strong> — coulisses, entrepôt, ton direct</li>
+        <li><strong>Testimonial profil miroir</strong> — désordre visible, enfants en fond, ton authentique</li>
+      </ul>
+    </div>
+
+    <div class="axe-block" style="margin-top:16px;border-left:3px solid var(--red);">
+      <div class="axe-title" style="color:var(--red);margin-bottom:14px;">Ce qu'il ne faut pas faire ✕</div>
+      <ul class="bullet-list">
+        <li>Pas d'angle <strong>écologie en axe principal</strong></li>
+        <li>Pas de contenu qui s'adresse visuellement à des <strong>jeunes ou qui fait cheap</strong></li>
+        <li>Pas de <strong>mise en scène trop léchée</strong> ou trop inspirante</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PARTIE 3 — PROPOSITION CONCEPTS
+════════════════════════════════════════ -->
+<div id="part3" class="part-divider">
+  <div class="part-divider-num">Partie 3</div>
+  <div class="part-divider-title">Proposition des concepts</div>
+  <div class="part-divider-sub">Cocher les concepts à valider pour le prochain batch</div>
+</div>
+
+<div class="section alt">
+  <div class="container">
+    <div class="section-num-badge">Instructions</div>
+    <div class="callout">
+      <p>✓ <strong>Cocher les concepts à valider</strong> pour le prochain batch. Ne pas hésiter à en cocher 15+. Possibilité d'ajouter des commentaires. Le compteur en bas de page suit la sélection en temps réel.</p>
+    </div>
+
+    <div class="concepts-grid" style="opacity:1;transform:none;">
+
+      <!-- CONCEPT 1 -->
+      <div class="concept-card" id="cc1" onclick="toggleConcept('cc1')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title">Angle odeur/parfum — <em>format éducatif</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Éducatif</span><span class="tag">Parfum</span></div>
+          <p class="body-text" style="font-size:13.5px;">On appuie sur l'angle odeur/parfum avec un format éducatif — expliquer comment Spring réussit à sentir aussi bon sans les matières controversées.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref concept</span></div>
+            <div class="video-wrapper" id="wrapper-c1"><label class="video-upload-label" for="c1" id="label-c1"><div class="upload-placeholder" id="placeholder-c1"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c1"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c1"></div></div><span class="loading-text" id="loadtext-c1">...</span></div></label><input type="file" class="file-input" id="c1" accept="video/*" onchange="loadVideo(this,'c1')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 2 -->
+      <div class="concept-card" id="cc2" onclick="toggleConcept('cc2')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title">Angle odeur/parfum — <em>format très natif et organique</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Natif</span><span class="tag">Organique</span><span class="tag">Parfum</span></div>
+          <p class="body-text" style="font-size:13.5px;">On reprend l'angle odeur/parfum sur un format très natif, organique — style UGC spontané, pas de mise en scène évidente.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref concept</span></div>
+            <div class="video-wrapper" id="wrapper-c2"><label class="video-upload-label" for="c2" id="label-c2"><div class="upload-placeholder" id="placeholder-c2"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c2"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c2"></div></div><span class="loading-text" id="loadtext-c2">...</span></div></label><input type="file" class="file-input" id="c2" accept="video/*" onchange="loadVideo(this,'c2')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 3 -->
+      <div class="concept-card" id="cc3" onclick="toggleConcept('cc3')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Caméra cachée</em> — on interpelle quelqu'un avec un bidon dans la rue</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Caméra cachée</span><span class="tag">Rue</span><span class="tag">Angle eau</span></div>
+          <p class="body-text" style="font-size:13.5px;">On reprend ce format "caméra cachée" et on interpelle quelqu'un qui a un bidon dans la rue. Format jamais utilisé dans le secteur lessive.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c3"><label class="video-upload-label" for="c3" id="label-c3"><div class="upload-placeholder" id="placeholder-c3"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c3"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c3"></div></div><span class="loading-text" id="loadtext-c3">...</span></div></label><input type="file" class="file-input" id="c3" accept="video/*" onchange="loadVideo(this,'c3')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 4 -->
+      <div class="concept-card" id="cc4" onclick="toggleConcept('cc4')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title">Itérer sur la winneuse — <em>avec deux mamans dans la rue</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Duo mamans</span><span class="tag">Rue</span><span class="tag">Winneuse iter.</span></div>
+          <p class="body-text" style="font-size:13.5px;">On itère sur le format winner POV Laverie V2, mais on le fait avec deux mamans dans la rue. Le profil maman renforce l'angle santé/famille.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref concept</span></div>
+            <div class="video-wrapper" id="wrapper-c4"><label class="video-upload-label" for="c4" id="label-c4"><div class="upload-placeholder" id="placeholder-c4"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c4"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c4"></div></div><span class="loading-text" id="loadtext-c4">...</span></div></label><input type="file" class="file-input" id="c4" accept="video/*" onchange="loadVideo(this,'c4')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 5 -->
+      <div class="concept-card" id="cc5" onclick="toggleConcept('cc5')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Concept organique viral</em> — on demande aux inconnus de payer notre lessive</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Caméra cachée</span><span class="tag">Viral</span><span class="tag">Angle eau</span></div>
+          <p class="body-text" style="font-size:13.5px;">Personne 1 : vraie inconnue en caméra cachée. Personne 2 : actrice qui dit "ça coûte combien ? 8€, mais tu sais que c'est exactement comme si tu achetais de l'eau ?" Musique émotionnelle.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge orange">Concept viral</span></div>
+            <div class="video-wrapper" id="wrapper-c5"><label class="video-upload-label" for="c5" id="label-c5"><div class="upload-placeholder" id="placeholder-c5"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c5"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c5"></div></div><span class="loading-text" id="loadtext-c5">...</span></div></label><input type="file" class="file-input" id="c5" accept="video/*" onchange="loadVideo(this,'c5')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 6 -->
+      <div class="concept-card" id="cc6" onclick="toggleConcept('cc6')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Les 3 erreurs"</em> qui ruinent la santé de votre famille</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Éducatif</span><span class="tag">Angle santé</span><span class="tag">Format liste</span></div>
+          <p class="body-text" style="font-size:13.5px;"><strong>Erreur 1</strong> — Ne jamais lire les ingrédients de sa lessive<br><strong>Erreur 2</strong> — Croire que si c'est en supermarché c'est sans danger<br><strong>Erreur 3</strong> — Laver le linge des enfants avec la même lessive que le sol</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c6"><label class="video-upload-label" for="c6" id="label-c6"><div class="upload-placeholder" id="placeholder-c6"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c6"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c6"></div></div><span class="loading-text" id="loadtext-c6">...</span></div></label><input type="file" class="file-input" id="c6" accept="video/*" onchange="loadVideo(this,'c6')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 7 -->
+      <div class="concept-card" id="cc7" onclick="toggleConcept('cc7')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"J'ai jamais vu ma fille comme ça"</em> — témoignage maman/peau irritée</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Testimonial</span><span class="tag">Angle santé</span><span class="tag">Profil maman</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Depuis qu'on a changé la lessive, ses irritations ont disparu. Avant c'était impossible — elle avait la peau sèche en permanence. On a essayé Spring et ça a tout changé."</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c7"><label class="video-upload-label" for="c7" id="label-c7"><div class="upload-placeholder" id="placeholder-c7"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c7"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c7"></div></div><span class="loading-text" id="loadtext-c7">...</span></div></label><input type="file" class="file-input" id="c7" accept="video/*" onchange="loadVideo(this,'c7')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 8 -->
+      <div class="concept-card" id="cc8" onclick="toggleConcept('cc8')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title">Angle <em>prix eau</em> — tout ce qu'on dépense pour de l'eau</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Angle eau</span><span class="tag">Prix</span><span class="tag">Éducatif</span></div>
+          <p class="body-text" style="font-size:13.5px;">On appuie sur l'angle du prix et de tout ce qu'on dépense pour de l'eau dans les lessives de supermarché. Calcul choc : combien un foyer dépense en lessive sur une année en achetant des bidons.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c8"><label class="video-upload-label" for="c8" id="label-c8"><div class="upload-placeholder" id="placeholder-c8"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c8"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c8"></div></div><span class="loading-text" id="loadtext-c8">...</span></div></label><input type="file" class="file-input" id="c8" accept="video/*" onchange="loadVideo(this,'c8')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 9 -->
+      <div class="concept-card" id="cc9" onclick="toggleConcept('cc9')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Facecam papa en pharmacie</em> — biais transmis par sa femme</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Pharmacie</span><span class="tag">Papa</span><span class="tag">Facecam</span></div>
+          <p class="body-text" style="font-size:13.5px;">Facecam avec un papa pour changer ? Il peut jouer sur le biais de sa femme qui lui a appris. Angle crédibilité + proximité + humour doux.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c9"><label class="video-upload-label" for="c9" id="label-c9"><div class="upload-placeholder" id="placeholder-c9"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c9"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c9"></div></div><span class="loading-text" id="loadtext-c9">...</span></div></label><input type="file" class="file-input" id="c9" accept="video/*" onchange="loadVideo(this,'c9')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 10 -->
+      <div class="concept-card" id="cc10" onclick="toggleConcept('cc10')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title">Winneuse itérée — <em>maman main dans la main avec son enfant</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Duo maman/enfant</span><span class="tag">Winneuse iter.</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Excusez-moi est-ce que je peux faire ma lessive chez vous ?" — on itère sur la winneuse mais avec un enfant. Levier émotionnel ++.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref concept</span></div>
+            <div class="video-wrapper" id="wrapper-c10"><label class="video-upload-label" for="c10" id="label-c10"><div class="upload-placeholder" id="placeholder-c10"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c10"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c10"></div></div><span class="loading-text" id="loadtext-c10">...</span></div></label><input type="file" class="file-input" id="c10" accept="video/*" onchange="loadVideo(this,'c10')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 11 -->
+      <div class="concept-card" id="cc11" onclick="toggleConcept('cc11')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Storytime maman</em> — prépare son linge avec son enfant qui aide</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Storytime</span><span class="tag">Maman/enfant</span><span class="tag">UGC</span></div>
+          <p class="body-text" style="font-size:13.5px;">Une maman qui prépare son linge et raconte l'histoire. Elle est avec son enfant qui l'aide. Elle n'a pas peur car c'est Spring. Format très authentique.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c11"><label class="video-upload-label" for="c11" id="label-c11"><div class="upload-placeholder" id="placeholder-c11"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c11"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c11"></div></div><span class="loading-text" id="loadtext-c11">...</span></div></label><input type="file" class="file-input" id="c11" accept="video/*" onchange="loadVideo(this,'c11')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 12 -->
+      <div class="concept-card" id="cc12" onclick="toggleConcept('cc12')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Micro-trottoir</em> — maman/enfant · angle culpabilité · découverte dangers</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Micro-trottoir</span><span class="tag">Angle santé</span><span class="tag">Culpabilité douce</span></div>
+          <p class="body-text" style="font-size:13.5px;">Micro-trottoir en tenant la main de son enfant. Angle culpabilité : elle n'était pas au courant pour les dangers dans sa lessive. On lui présente le problème.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c12"><label class="video-upload-label" for="c12" id="label-c12"><div class="upload-placeholder" id="placeholder-c12"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c12"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c12"></div></div><span class="loading-text" id="loadtext-c12">...</span></div></label><input type="file" class="file-input" id="c12" accept="video/*" onchange="loadVideo(this,'c12')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 13 -->
+      <div class="concept-card" id="cc13" onclick="toggleConcept('cc13')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Format selfie supermarché</em> — story snap d'une maman dans le rayon</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Selfie / Story</span><span class="tag">Supermarché</span><span class="tag">Profil maman</span></div>
+          <p class="body-text" style="font-size:13.5px;">Une femme se filme en selfie dans le rayon. Format story snap natif. Très organique, très partageable.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c13"><label class="video-upload-label" for="c13" id="label-c13"><div class="upload-placeholder" id="placeholder-c13"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c13"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c13"></div></div><span class="loading-text" id="loadtext-c13">...</span></div></label><input type="file" class="file-input" id="c13" accept="video/*" onchange="loadVideo(this,'c13')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 14 -->
+      <div class="concept-card" id="cc14" onclick="toggleConcept('cc14')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Mais maman, t'as vu ce qui est marqué derrière ?"</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Maman/enfant</span><span class="tag">Éducatif</span><span class="tag">Hook fort</span></div>
+          <p class="body-text" style="font-size:13.5px;">Maman avec de la lessive chez elle. Un enfant face caméra qui demande à sa maman. Hook très efficace — curiosité + angle santé naturel.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c14"><label class="video-upload-label" for="c14" id="label-c14"><div class="upload-placeholder" id="placeholder-c14"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c14"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c14"></div></div><span class="loading-text" id="loadtext-c14">...</span></div></label><input type="file" class="file-input" id="c14" accept="video/*" onchange="loadVideo(this,'c14')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 15 -->
+      <div class="concept-card" id="cc15" onclick="toggleConcept('cc15')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Dialogue mère/fille</em> — découverte progressive · odeur + efficacité</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">IRL / Duo</span><span class="tag">Mère/fille</span><span class="tag">Salle de bain</span></div>
+          <p class="body-text" style="font-size:13.5px;">Dans la salle de bain ou en train d'étendre le linge. Angle odeur/parfum + efficacité. Format IRL naturel.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c15"><label class="video-upload-label" for="c15" id="label-c15"><div class="upload-placeholder" id="placeholder-c15"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c15"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c15"></div></div><span class="loading-text" id="loadtext-c15">...</span></div></label><input type="file" class="file-input" id="c15" accept="video/*" onchange="loadVideo(this,'c15')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 16 -->
+      <div class="concept-card" id="cc16" onclick="toggleConcept('cc16')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Voix-off préparation commande</em> — angle eau/gaspillage (75% d'eau)</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Voix-off</span><span class="tag">Préparation commande</span><span class="tag">Angle eau</span></div>
+          <p class="body-text" style="font-size:13.5px;">Format préparation de commande avec un voix-off qui appuie sur le côté eau/gaspillage. Déclinaison du Top 4 actuel sur un angle différent.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c16"><label class="video-upload-label" for="c16" id="label-c16"><div class="upload-placeholder" id="placeholder-c16"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c16"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c16"></div></div><span class="loading-text" id="loadtext-c16">...</span></div></label><input type="file" class="file-input" id="c16" accept="video/*" onchange="loadVideo(this,'c16')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 17 -->
+      <div class="concept-card" id="cc17" onclick="toggleConcept('cc17')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Tous ceux qui me connaissent"</em> — voix-off maman parfum</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Voix-off</span><span class="tag">Profil maman</span><span class="tag">Parfum</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Tous ceux qui me connaissent savent que ma lessive sent toujours super bon" — reprendre une voix-off de maman. Format très relationnel et proche.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c17"><label class="video-upload-label" for="c17" id="label-c17"><div class="upload-placeholder" id="placeholder-c17"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c17"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c17"></div></div><span class="loading-text" id="loadtext-c17">...</span></div></label><input type="file" class="file-input" id="c17" accept="video/*" onchange="loadVideo(this,'c17')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 18 -->
+      <div class="concept-card" id="cc18" onclick="toggleConcept('cc18')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Micro-trottoir pharmacie</em> — "Vous faites quoi pour protéger la santé de vos enfants ?"</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Micro-trottoir</span><span class="tag">Pharmacie</span><span class="tag">Angle santé</span></div>
+          <p class="body-text" style="font-size:13.5px;">En pharmacie, la question ouvre sur de l'éducatif naturel. Elle utilise Spring car... Format crédible dans ce lieu.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c18"><label class="video-upload-label" for="c18" id="label-c18"><div class="upload-placeholder" id="placeholder-c18"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c18"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c18"></div></div><span class="loading-text" id="loadtext-c18">...</span></div></label><input type="file" class="file-input" id="c18" accept="video/*" onchange="loadVideo(this,'c18')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 19 -->
+      <div class="concept-card" id="cc19" onclick="toggleConcept('cc19')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Couple simulé en caméra cachée</em> — papa a acheté la mauvaise lessive</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">IRL couple</span><span class="tag">Caméra cachée</span><span class="tag">Éducatif bienveillant</span></div>
+          <p class="body-text" style="font-size:13.5px;">On simule de filmer en cachette un couple. Le papa a acheté de la lessive et voulait aider sa femme. Elle le reprend (côté éducatif bienveillant) pour lui dire d'utiliser Spring.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c19"><label class="video-upload-label" for="c19" id="label-c19"><div class="upload-placeholder" id="placeholder-c19"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c19"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c19"></div></div><span class="loading-text" id="loadtext-c19">...</span></div></label><input type="file" class="file-input" id="c19" accept="video/*" onchange="loadVideo(this,'c19')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 20 -->
+      <div class="concept-card" id="cc20" onclick="toggleConcept('cc20')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"C'était quoi votre pire habitude de maman ?"</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Angle habitudes</span><span class="tag">Parc extérieur</span><span class="tag">Profil maman</span></div>
+          <p class="body-text" style="font-size:13.5px;">Gros angle : sortir la cible de ses habitudes de consommation. Dans un petit parc, actrice assise qui regarde son enfant jouer — côté réaliste et naturel à fond.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c20"><label class="video-upload-label" for="c20" id="label-c20"><div class="upload-placeholder" id="placeholder-c20"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c20"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c20"></div></div><span class="loading-text" id="loadtext-c20">...</span></div></label><input type="file" class="file-input" id="c20" accept="video/*" onchange="loadVideo(this,'c20')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 21 -->
+      <div class="concept-card" id="cc21" onclick="toggleConcept('cc21')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Story snap</em> — une femme se filme, une autre l'interpelle dans la rue</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Story snap</span><span class="tag">Selfie</span><span class="tag">Angle santé</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Excuse-moi, je suis désolée, mais c'est quoi ce bidon que vous avez là ? Vous savez ce qu'il y a dedans ?" Format très organique, effet témoignage involontaire.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c21"><label class="video-upload-label" for="c21" id="label-c21"><div class="upload-placeholder" id="placeholder-c21"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c21"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c21"></div></div><span class="loading-text" id="loadtext-c21">...</span></div></label><input type="file" class="file-input" id="c21" accept="video/*" onchange="loadVideo(this,'c21')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 22 -->
+      <div class="concept-card" id="cc22" onclick="toggleConcept('cc22')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Caisse supermarché</em> — vendeur refuse de laisser acheter la lessive classique</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Acting</span><span class="tag">Supermarché</span><span class="tag">Caisse</span></div>
+          <p class="body-text" style="font-size:13.5px;">Une maman et son fils s'apprêtent à payer et le vendeur ne veut pas la laisser acheter de la lessive. Format décalé, fort arrêt du scroll.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c22"><label class="video-upload-label" for="c22" id="label-c22"><div class="upload-placeholder" id="placeholder-c22"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c22"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c22"></div></div><span class="loading-text" id="loadtext-c22">...</span></div></label><input type="file" class="file-input" id="c22" accept="video/*" onchange="loadVideo(this,'c22')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 23 -->
+      <div class="concept-card" id="cc23" onclick="toggleConcept('cc23')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Tu veux savoir ce qui reste sur le pyjama de ton enfant ?"</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Hook fort</span><span class="tag">Angle santé</span><span class="tag">Enfant</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Tu veux savoir si ta lessive est dangereuse pour ta famille ?" ou "Tu veux savoir ce qui reste sur le pyjama de ton enfant après le lavage ?" — hook à très fort potentiel d'arrêt du scroll.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c23"><label class="video-upload-label" for="c23" id="label-c23"><div class="upload-placeholder" id="placeholder-c23"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c23"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c23"></div></div><span class="loading-text" id="loadtext-c23">...</span></div></label><input type="file" class="file-input" id="c23" accept="video/*" onchange="loadVideo(this,'c23')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 24 -->
+      <div class="concept-card" id="cc24" onclick="toggleConcept('cc24')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Attends me dis quand même pas que tu mets ça sur la peau de tes enfants ?"</em></div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">POV</span><span class="tag">Salle de bain</span><span class="tag">Maman/enfant</span></div>
+          <p class="body-text" style="font-size:13.5px;">On interrompt une maman dans sa salle de bain, avec son enfant à côté, en train de mettre les habits dans la machine. Format POV très immersif.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c24"><label class="video-upload-label" for="c24" id="label-c24"><div class="upload-placeholder" id="placeholder-c24"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c24"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c24"></div></div><span class="loading-text" id="loadtext-c24">...</span></div></label><input type="file" class="file-input" id="c24" accept="video/*" onchange="loadVideo(this,'c24')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 25 -->
+      <div class="concept-card" id="cc25" onclick="toggleConcept('cc25')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Maman facecam supermarché</em> — "J'allais prendre ça comme d'habitude"</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Facecam selfie</span><span class="tag">Supermarché</span><span class="tag">Habitudes</span></div>
+          <p class="body-text" style="font-size:13.5px;">Elle se filme dans le rayon, retourne le bidon, essaie de lire les ingrédients. "Première fois que je lis. Dernière fois que j'achète." Hook et résolution dans le même plan.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c25"><label class="video-upload-label" for="c25" id="label-c25"><div class="upload-placeholder" id="placeholder-c25"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c25"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c25"></div></div><span class="loading-text" id="loadtext-c25">...</span></div></label><input type="file" class="file-input" id="c25" accept="video/*" onchange="loadVideo(this,'c25')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 26 -->
+      <div class="concept-card" id="cc26" onclick="toggleConcept('cc26')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>"Moi mon enjeu en tant que maman"</em> — facecam santé enfant</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Facecam</span><span class="tag">Angle santé</span><span class="tag">Profil maman</span></div>
+          <p class="body-text" style="font-size:13.5px;">"Moi mon enjeu en tant que maman c'est que mon enfant soit en bonne santé et je pensais pas que la lessive que j'utilisais était dangereuse pour lui."</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c26"><label class="video-upload-label" for="c26" id="label-c26"><div class="upload-placeholder" id="placeholder-c26"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c26"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c26"></div></div><span class="loading-text" id="loadtext-c26">...</span></div></label><input type="file" class="file-input" id="c26" accept="video/*" onchange="loadVideo(this,'c26')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 27 -->
+      <div class="concept-card" id="cc27" onclick="toggleConcept('cc27')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Format mini-reportage</em> — on montre ce qu'une maman utilise et on la conseille</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Mini-reportage</span><span class="tag">TOFU éducatif</span></div>
+          <p class="body-text" style="font-size:13.5px;">On montre ce qu'une maman utilise pour sa lessive et on la conseille. Format TOFU éducatif — journalistique, crédible, pas publicitaire.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c27"><label class="video-upload-label" for="c27" id="label-c27"><div class="upload-placeholder" id="placeholder-c27"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c27"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c27"></div></div><span class="loading-text" id="loadtext-c27">...</span></div></label><input type="file" class="file-input" id="c27" accept="video/*" onchange="loadVideo(this,'c27')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 28 -->
+      <div class="concept-card" id="cc28" onclick="toggleConcept('cc28')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Podcast</em> — angle culpabilité/honte pour une maman envers sa famille</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">Fake Podcast</span><span class="tag">Angle culpabilité</span><span class="tag">Famille</span></div>
+          <p class="body-text" style="font-size:13.5px;">Format podcast conversationnel. Angle culpabilité douce — pas de moralisation, juste une prise de conscience progressive amenée par la conversation.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c28"><label class="video-upload-label" for="c28" id="label-c28"><div class="upload-placeholder" id="placeholder-c28"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c28"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c28"></div></div><span class="loading-text" id="loadtext-c28">...</span></div></label><input type="file" class="file-input" id="c28" accept="video/*" onchange="loadVideo(this,'c28')"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONCEPT 29 -->
+      <div class="concept-card" id="cc29" onclick="toggleConcept('cc29')">
+        <div class="concept-card-header">
+          <div class="concept-checkbox"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+          <div class="concept-title"><em>Format IRL iPhone</em> — deux amies se disputent devant une grande surface</div>
+          <span class="concept-validated">✓ Validé</span>
+        </div>
+        <div class="concept-body">
+          <div class="tags-row"><span class="tag violet">IRL</span><span class="tag">Dispute</span><span class="tag">Angle eau/gaspillage</span></div>
+          <p class="body-text" style="font-size:13.5px;">Deux amies (ou parents) se disputent devant une grande surface. L'une explique à l'autre — angle gaspillage/eau. Format IRL très natif à l'iPhone.</p>
+          <div class="video-zone" style="margin-top:12px;">
+            <div class="video-label-bar"><span class="video-label">Inspiration</span><span class="video-badge">Ref format</span></div>
+            <div class="video-wrapper" id="wrapper-c29"><label class="video-upload-label" for="c29" id="label-c29"><div class="upload-placeholder" id="placeholder-c29"><div class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V8M12 8l-3 3M12 8l3 3"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg></div><span class="upload-text">Uploader</span><span class="upload-sub">MP4, MOV</span></div><div class="upload-loading" id="loading-c29"><div class="loading-bar-wrap"><div class="loading-bar" id="bar-c29"></div></div><span class="loading-text" id="loadtext-c29">...</span></div></label><input type="file" class="file-input" id="c29" accept="video/*" onchange="loadVideo(this,'c29')"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /concepts-grid -->
+  </div>
+</div>
+
+<!-- ═══ ACTION BAR -->
+<div id="action-bar">
+  <div class="container">
+    <div class="action-bar-inner">
+      <div class="action-left">
+        <strong><span id="concepts-count">0</span> concept(s) sélectionné(s)</strong> — Cocher pour valider, décocher pour retirer.
+      </div>
+      <button id="btn-figer" onclick="figerLaPage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Figer la sélection
+      </button>
+    </div>
+    <div id="lock-status">✓ Sélection figée. Merci pour vos retours !</div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER -->
+<div style="background:var(--white);">
+  <div class="container">
+    <div class="doc-footer">
+      <div class="footer-brand">short.</div>
+      <div class="footer-url">agenceshort.fr</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── IndexedDB
+var DB_NAME='short-spring-doc';var DB_VERSION=1;var STORE='videos';var db=null;
+function openDB(){return new Promise(function(resolve,reject){if(db)return resolve(db);var req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=function(e){e.target.result.createObjectStore(STORE);};req.onsuccess=function(e){db=e.target.result;resolve(db);};req.onerror=function(e){reject(e.target.error);};});}
+function dbPut(key,value){return openDB().then(function(database){return new Promise(function(resolve,reject){var tx=database.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=function(e){reject(e.target.error);};});});}
+function dbGet(key){return openDB().then(function(database){return new Promise(function(resolve,reject){var tx=database.transaction(STORE,'readonly');var req=tx.objectStore(STORE).get(key);req.onsuccess=function(e){resolve(e.target.result!==undefined?e.target.result:null);};req.onerror=function(e){reject(e.target.error);};});});}
+
+// ─── Vidéo
+function displayVideo(uid,blobOrFile){var wrapper=document.getElementById('wrapper-'+uid);if(!wrapper)return;var label=document.getElementById('label-'+uid);if(label&&label.parentNode)label.parentNode.removeChild(label);var loadingEl=document.getElementById('loading-'+uid);if(loadingEl&&loadingEl.parentNode)loadingEl.parentNode.removeChild(loadingEl);var ratioBox=wrapper.querySelector('.video-ratio-box');if(!ratioBox){ratioBox=document.createElement('div');ratioBox.className='video-ratio-box';wrapper.appendChild(ratioBox);}var video=ratioBox.querySelector('video');if(!video){video=document.createElement('video');video.controls=true;video.preload='metadata';ratioBox.appendChild(video);}video.src=URL.createObjectURL(blobOrFile);}
+function loadVideo(input,uid){if(!input.files||!input.files[0])return;var file=input.files[0];var placeholder=document.getElementById('placeholder-'+uid);var loading=document.getElementById('loading-'+uid);var bar=document.getElementById('bar-'+uid);var loadtext=document.getElementById('loadtext-'+uid);if(placeholder)placeholder.style.display='none';if(loading)loading.classList.add('active');if(bar)bar.style.width='30%';if(loadtext)loadtext.textContent='Sauvegarde...';dbPut(uid,file).then(function(){if(bar)bar.style.width='100%';}).catch(function(e){console.warn(e);}).then(function(){displayVideo(uid,file);});}
+function restoreVideos(){var wrappers=document.querySelectorAll('[id^="wrapper-"]');var promises=[];wrappers.forEach(function(wrapper){var uid=wrapper.id.replace('wrapper-','');promises.push(dbGet(uid).then(function(file){if(file)displayVideo(uid,file);}).catch(function(){}));});return Promise.all(promises);}
+
+// ─── Script toggle
+function toggleScript(id,btn){var el=document.getElementById(id);if(el.style.display==='none'){el.style.display='block';btn.textContent='▾ Masquer le script';}else{el.style.display='none';btn.textContent='▸ Voir le script complet';}}
+
+// ─── Concepts checkbox
+var checkedConcepts={};
+function toggleConcept(id){if(checkedConcepts[id]){delete checkedConcepts[id];document.getElementById(id).classList.remove('checked');}else{checkedConcepts[id]=true;document.getElementById(id).classList.add('checked');}updateCount();dbPut('__concepts__',JSON.stringify(checkedConcepts));}
+function updateCount(){var count=Object.keys(checkedConcepts).length;document.getElementById('concepts-count').textContent=count;}
+
+// ─── Lock
+function activerModeLecture(){var bar=document.getElementById('action-bar');if(bar){bar.style.borderTop='2px solid var(--green)';document.getElementById('btn-figer').style.display='none';document.getElementById('lock-status').style.display='block';}document.querySelectorAll('.video-upload-label').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});document.querySelectorAll('input[type="file"]').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});}
+function figerLaPage(){var btn=document.getElementById('btn-figer');if(!btn)return;if(!confirm('Figer la sélection et les vidéos ? Plus rien ne sera modifiable.'))return;btn.disabled=true;dbPut('__locked__',true).then(function(){activerModeLecture();}).catch(function(err){console.error(err);btn.disabled=false;});}
+
+// ─── Nav active
+document.querySelectorAll('.part-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.part-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');});});
+
+// ─── Scroll animations
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-in').forEach(function(el){observer.observe(el);});
+
+// ─── Init
+window.addEventListener('DOMContentLoaded',function(){
+  restoreVideos();
+  dbGet('__concepts__').then(function(data){
+    if(data){try{checkedConcepts=JSON.parse(data);Object.keys(checkedConcepts).forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('checked');});updateCount();}catch(e){}}
+  }).catch(function(){});
+  dbGet('__locked__').then(function(locked){if(locked)activerModeLecture();}).catch(function(){});
+});
+</script>
+</body>
+</html>
